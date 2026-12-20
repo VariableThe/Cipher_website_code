@@ -12,6 +12,7 @@
         <h1>Cipher Tool</h1>
     </div>
 
+    <p class="text-white text-center small px-3">Historical cipher demos only. Do not use these to protect real data.</p>
     <div class="accordion" id="accordionExample">
         <div class="accordion-item">
             <h2 class="accordion-header">
@@ -25,7 +26,11 @@
                     <input type="text" id="vigenereKeyText" placeholder="Enter key">
                     <button onclick="processVigenere('encode')">Encode</button>
                     <button onclick="processVigenere('decode')">Decode</button>
-                    <div id="vigenereResult"></div>
+                    <div class="mt-2 text-white">
+                        <button type="button" class="btn btn-sm btn-outline-light w-auto" onclick="processVigenere('decode-legacy')">Decode legacy text</button>
+                        <small class="d-block">Use this for text encoded by the older demo. Enter the original key as typed.</small>
+                    </div>
+                    <div id="vigenereResult" aria-live="polite"></div>
                 </div>
             </div>
         </div>
@@ -41,7 +46,11 @@
                     <input type="text" id="autokeyKeyText" placeholder="Enter key">
                     <button onclick="processAutokey('encode')">Encode</button>
                     <button onclick="processAutokey('decode')">Decode</button>
-                    <div id="autokeyResult"></div>
+                    <div class="mt-2 text-white">
+                        <button type="button" class="btn btn-sm btn-outline-light w-auto" onclick="processAutokey('decode-legacy')">Decode legacy text</button>
+                        <small class="d-block">Use this for text encoded by the older demo. Enter the original key as typed.</small>
+                    </div>
+                    <div id="autokeyResult" aria-live="polite"></div>
                 </div>
             </div>
         </div>

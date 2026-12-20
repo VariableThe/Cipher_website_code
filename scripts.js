@@ -1,16 +1,20 @@
 function processVigenere(action) {
     const message = document.getElementById('vigenereInputText').value.toUpperCase();
-    const key = document.getElementById('vigenereKeyText').value.toUpperCase().replace(/[^A-Z]/g, '');
+    const originalKey = document.getElementById('vigenereKeyText').value.toUpperCase();
+    const legacy = action === 'decode-legacy';
+    const key = legacy ? originalKey : originalKey.replace(/[^A-Z]/g, '');
     let result = '';
 
     if (key === '') {
-        document.getElementById('vigenereResult').textContent = 'Please enter a key containing at least one letter (A-Z).';
+        document.getElementById('vigenereResult').textContent = legacy
+            ? 'Please enter the original key.'
+            : 'Please enter a key containing at least one letter (A-Z).';
         return;
     }
 
     if (action === 'encode') {
         result = encodeVigenere(message, key);
-    } else if (action === 'decode') {
+    } else if (action === 'decode' || legacy) {
         result = decodeVigenere(message, key);
     }
 
@@ -57,11 +61,15 @@ function decodeVigenere(message, key) {
 
 function processAutokey(action) {
     const message = document.getElementById('autokeyInputText').value.toUpperCase();
-    const key = document.getElementById('autokeyKeyText').value.toUpperCase().replace(/[^A-Z]/g, '');
+    const originalKey = document.getElementById('autokeyKeyText').value.toUpperCase();
+    const legacy = action === 'decode-legacy';
+    const key = legacy ? originalKey : originalKey.replace(/[^A-Z]/g, '');
     let result = '';
 
     if (key === '') {
-        document.getElementById('autokeyResult').textContent = 'Please enter a key containing at least one letter (A-Z).';
+        document.getElementById('autokeyResult').textContent = legacy
+            ? 'Please enter the original key.'
+            : 'Please enter a key containing at least one letter (A-Z).';
         return;
     }
 
@@ -69,6 +77,8 @@ function processAutokey(action) {
         result = encodeAutokey(message, key);
     } else if (action === 'decode') {
         result = decodeAutokey(message, key);
+    } else if (legacy) {
+        result = decodeLegacyAutokey(message, key);
     }
 
     document.getElementById('autokeyResult').textContent = 'Result: ' + result;
@@ -113,6 +123,27 @@ function decodeAutokey(message, key) {
             let decodedChar = String.fromCharCode(shift + 65);
             decodedMessage += decodedChar;
             keyStream += message[i];
+        } else {
+            decodedMessage += message[i];
+        }
+    }
+
+    return decodedMessage;
+}
+
+// Keep the former character alignment for old demo output, using its original key.
+function decodeLegacyAutokey(message, key) {
+    let decodedMessage = '';
+    let combinedText = key + message;
+
+    for (let i = 0; i < message.length; i++) {
+        let messageChar = message.charCodeAt(i);
+        let keyChar = combinedText.charCodeAt(i);
+
+        if (messageChar >= 65 && messageChar <= 90) {
+            let shift = (messageChar - 65 - (keyChar - 65) + 26) % 26;
+            let decodedChar = String.fromCharCode(shift + 65);
+            decodedMessage += decodedChar;
         } else {
             decodedMessage += message[i];
         }
